@@ -9,6 +9,7 @@ name: Next.js CI
 #       with:
 #         env: |
 #           PAYLOAD_SECRET=ci-only-secret
+#         runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}   # необязательно: self-hosted раннер
 #
 # Каждый шаг — скрипт из package.json проекта; если скрипта нет, шаг пропускается:
 # lint (ESLint), lint:css (stylelint), typecheck, knip, test:unit, build, test:e2e.
@@ -28,13 +29,17 @@ on:
         description: Запускать test:e2e (Playwright, Chromium).
         type: boolean
         default: true
+      runs-on:
+        description: Метка раннера. По умолчанию — раннеры GitHub; приватный проект может передать метку своего self-hosted раннера (например `home`).
+        type: string
+        default: ubuntu-latest
 
 permissions: {}
 
 jobs:
   checks:
     name: ${{ matrix.name }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs-on }}
     timeout-minutes: 15
     permissions:
       contents: read
@@ -71,7 +76,7 @@ jobs:
   e2e:
     name: E2E Tests
     if: inputs.e2e
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs-on }}
     timeout-minutes: 15
     permissions:
       contents: read
