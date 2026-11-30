@@ -59,6 +59,7 @@ jobs:
         with:
           node-version: ${{ inputs.node-version }}
           cache: ${{ inputs.runs-on != 'home' && 'pnpm' || '' }}
+          package-manager-cache: ${{ inputs.runs-on != 'home' }}
       - name: Project env
         if: inputs.env != ''
         env:
@@ -87,6 +88,7 @@ jobs:
         with:
           node-version: ${{ inputs.node-version }}
           cache: ${{ inputs.runs-on != 'home' && 'pnpm' || '' }}
+          package-manager-cache: ${{ inputs.runs-on != 'home' }}
       - name: Project env
         if: inputs.env != ''
         env:
