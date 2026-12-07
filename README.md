@@ -1,6 +1,6 @@
 # dev-standards
 
-Общие стандарты проектов tanchu на **Next.js + React + TypeScript** и бэкенда
+Общие стандарты проектов tanchu и сайтов клиентов студии (`minti-sites`) на **Next.js + React + TypeScript** и бэкенда
 (**Cloudflare Workers**, **Node.js**): конфиги линтеров и
 TypeScript, общий CI и правила разработки для агентов. Цель — правило, появившееся в одном
 проекте, одной правкой здесь доходит до всех остальных.
@@ -12,6 +12,7 @@ TypeScript, общий CI и правила разработки для аген
 | stylelint (Tailwind v4 или BEM) | [`@tanchu/stylelint-config`](packages/stylelint-config) | `extends: ['@tanchu/stylelint-config/tailwind']` |
 | TypeScript | [`@tanchu/tsconfig`](packages/tsconfig) | `"extends": "@tanchu/tsconfig/next.json"` (`worker.json`, `node.json`) |
 | Поддерживаемые браузеры | [`@tanchu/browserslist-config`](packages/browserslist-config) | `"browserslist": ["extends @tanchu/browserslist-config"]` |
+| Правила для сайтов клиентов студии и модуль GEO/AEO/AIO по договору | [`@tanchu/agent-rules`](packages/agent-rules): `sites.md`, `geo.md`, `tanchu-contract` | `sites.md` в `CLAUDE.md`; `pnpm exec tanchu-contract improvement` включает `geo.md` |
 | Правила для агентов | [`@tanchu/agent-rules`](packages/agent-rules) | `next.md`, или `backend.md` + `worker.md`/`node.md` — через `@node_modules/…` в `CLAUDE.md`; для Codex — ссылка в начале `AGENTS.md` |
 | CI проекта (Next или бэкенд) | [`next-ci.yml`](.github/workflows/next-ci.yml) | `uses: tanchu/dev-standards/.github/workflows/next-ci.yml@main`; бэкенду — `with: { e2e: false }` |
 

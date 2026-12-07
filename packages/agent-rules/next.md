@@ -33,6 +33,12 @@ Playwright, pnpm. Общие конфиги — пакеты `@tanchu/eslint-con
   (`npx skills add https://github.com/cloudflare/skills`). Для сайтов за Cloudflare как CDN
   достаточно `tanchu/infra`.
 
+## Изображения
+
+Растровые картинки — WebP с качеством 80 (кроме OG: `og:image`/`twitter:image` — JPG/PNG),
+SVG — через svgo, при заданном `aspect-ratio` — cover-кроп, пропорции не искажаются.
+Делает скрипт сборки или хук, не руками. Подробнее — `sites.md`.
+
 ## Версии пакетов
 
 Ставь последнюю совместимую версию (`npm view pkg version` перед установкой), а не версию
