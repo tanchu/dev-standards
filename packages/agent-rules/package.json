@@ -1,17 +1,23 @@
 {
   "name": "@tanchu/agent-rules",
   "version": "1.0.0",
-  "description": "Общие правила разработки для агентов (Claude Code, Codex и др.) в проектах tanchu: Next.js, Cloudflare Workers, Node.js.",
+  "description": "Общие правила разработки для агентов (Claude Code, Codex и др.) в проектах tanchu: Next.js, Cloudflare Workers, Node.js, сайты клиентов студии (minti-sites) и модуль GEO/AEO/AIO.",
   "files": [
     "next.md",
     "backend.md",
     "worker.md",
     "node.md",
+    "sites.md",
+    "geo.md",
     "bin/*.mjs",
     "README.md"
   ],
   "bin": {
-    "tanchu-strict-baseline": "./bin/strict-baseline.mjs"
+    "tanchu-strict-baseline": "./bin/strict-baseline.mjs",
+    "tanchu-contract": "./bin/contract.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
   },
   "license": "MIT",
   "repository": {
@@ -26,7 +32,10 @@
     "conventions",
     "codex",
     "cloudflare-workers",
-    "nodejs"
+    "nodejs",
+    "geo",
+    "aeo",
+    "seo"
   ],
   "publishConfig": {
     "access": "public",

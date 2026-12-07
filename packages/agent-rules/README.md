@@ -8,6 +8,8 @@
 | `backend.md` | общая часть бэкенда: типы, внешние данные, ошибки, структура, переход на строгий режим |
 | `worker.md` | Cloudflare Worker — вместе с `backend.md` |
 | `node.md` | сервис на Node.js — вместе с `backend.md` |
+| `sites.md` | сайты клиентов студии (`minti-sites`): шаблоны, экономия токенов, картинки, договор — вместе с `next.md` |
+| `geo.md` | GEO/AEO/AIO — **только** при договоре на улучшение (`contract: improvement`), подключает `tanchu-contract` |
 
 Правила проекта (что он делает, внешние API, данные, деплой) остаются в его `AGENTS.md`;
 здесь — то, что одинаково для всех проектов.
@@ -23,6 +25,13 @@ pnpm add -D @tanchu/agent-rules
 ```md
 <!-- Next.js -->
 @node_modules/@tanchu/agent-rules/next.md
+@AGENTS.md
+```
+
+```md
+<!-- Сайт клиента студии (minti-sites); строку geo.md добавляет/убирает tanchu-contract -->
+@node_modules/@tanchu/agent-rules/next.md
+@node_modules/@tanchu/agent-rules/sites.md
 @AGENTS.md
 ```
 
@@ -105,3 +114,17 @@ pnpm exec tanchu-strict-baseline workers/bot
 Правила ссылаются на официальные источники — документацию Next.js в пакете, Modern Web
 Guidance (Google Chrome), Vercel agent-skills, Cloudflare skills, документацию Node.js — и
 говорят, когда ими пользоваться. Сам их текст сюда не копируется: он обновляется у вендоров.
+
+## Договор сайта и модуль GEO (`tanchu-contract`)
+
+Правила GEO/AEO/AIO (`geo.md`) — платная работа по договору на улучшение, поэтому
+подключаются флагом, а не всегда:
+
+```bash
+pnpm exec tanchu-contract                # текущий договор: demo | improvement
+pnpm exec tanchu-contract improvement    # флаг в package.json + geo.md в CLAUDE.md и AGENTS.md
+pnpm exec tanchu-contract demo           # обратно
+pnpm exec tanchu-contract --check        # в CI (например, в скрипте lint): флаг и правила совпадают
+```
+
+Для статики `site-kit` флаг — поле `contract` в `site.json` (`--dir <папка сайта>`).
