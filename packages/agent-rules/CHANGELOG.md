@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/tanchu/dev-standards/compare/agent-rules-v1.0.0...agent-rules-v1.1.0) (2026-12-07)
+
+
+### Features
+
+* **agent-rules:** правила сайтов студии, модуль GEO/AEO/AIO и tanchu-contract ([#22](https://github.com/tanchu/dev-standards/issues/22)) ([2f750d8](https://github.com/tanchu/dev-standards/commit/2f750d8f3983c63a828088fcba6399f2009d5223))
+
 ## [1.0.0](https://github.com/tanchu/dev-standards/compare/agent-rules-v0.3.0...agent-rules-v1.0.0) (2026-11-18)
 
 
