@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/tanchu/dev-standards/compare/agent-rules-v1.1.0...agent-rules-v1.2.0) (2026-12-08)
+
+
+### Features
+
+* **agent-rules:** база SEO, разметки и доступности для всех сайтов студии ([#25](https://github.com/tanchu/dev-standards/issues/25)) ([758c95f](https://github.com/tanchu/dev-standards/commit/758c95f1a055512b13a50609a1eb45871094bc1f))
+
 ## [1.1.0](https://github.com/tanchu/dev-standards/compare/agent-rules-v1.0.0...agent-rules-v1.1.0) (2026-12-07)
 
 
