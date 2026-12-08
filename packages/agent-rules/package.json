@@ -1,6 +1,6 @@
 {
   "name": "@tanchu/agent-rules",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Общие правила разработки для агентов (Claude Code, Codex и др.) в проектах tanchu: Next.js, Cloudflare Workers, Node.js, сайты клиентов студии (minti-sites) и модуль GEO/AEO/AIO.",
   "files": [
     "next.md",

@@ -2,6 +2,6 @@
   "packages/eslint-config": "1.0.0",
   "packages/stylelint-config": "1.0.0",
   "packages/tsconfig": "0.2.0",
-  "packages/agent-rules": "1.1.0",
+  "packages/agent-rules": "1.2.0",
   "packages/browserslist-config": "0.1.0"
 }
