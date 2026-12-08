@@ -13,11 +13,14 @@
 ([Search Central, 2026](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)).
 Поэтому порядок работ: сначала база, потом то, что помогает другим ИИ-движкам.
 
+Техническая база (JSON-LD `LocalBusiness` с часами и `geo`, `sitemap` с `lastmod`,
+`llms.txt`, открытый `robots.txt`, `alt`, тесты) — уже в `sites.md` и действует для любого
+сайта, в том числе демо. Здесь — то, что сверх неё: контент, внешние площадки, замеры.
+
 ## 1. База (без неё остальное бесполезно)
 
 - Страница индексируется и может показываться **со сниппетом**: нет `noindex`,
-  `nosnippet`, `max-snippet:0`, `data-nosnippet` на основном тексте. Демо-флаг
-  `NEXT_PUBLIC_NOINDEX` на боевом домене снят.
+  `nosnippet`, `max-snippet:0`, `data-nosnippet` на основном тексте.
 - Основной текст есть в HTML с сервера (Server Components / SSG), а не появляется только
   после JS. Проверка: `curl -s <url> | grep "<ключевая фраза>"`.
 - Один канонический URL на страницу (`<link rel="canonical">`), `sitemap.xml` с `lastmod`,
