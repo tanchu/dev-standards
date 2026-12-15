@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/tanchu/dev-standards/compare/agent-rules-v1.4.0...agent-rules-v1.5.0) (2026-12-15)
+
+
+### Features
+
+* **agent-rules:** режим демо в sites.md — плашка, noindex только поисковым роботам, 410 по сроку ([#33](https://github.com/tanchu/dev-standards/issues/33)) ([9cd9758](https://github.com/tanchu/dev-standards/commit/9cd97580dc32e8ce0ae272f30081c50971153271))
+
 ## [1.4.0](https://github.com/tanchu/dev-standards/compare/agent-rules-v1.3.0...agent-rules-v1.4.0) (2026-12-15)
 
 
