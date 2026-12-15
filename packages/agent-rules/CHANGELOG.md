@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/tanchu/dev-standards/compare/agent-rules-v1.2.0...agent-rules-v1.3.0) (2026-12-15)
+
+
+### Features
+
+* **agent-rules:** библиотеки студии и доработки через ADR в sites.md ([#28](https://github.com/tanchu/dev-standards/issues/28)) ([8002215](https://github.com/tanchu/dev-standards/commit/800221545ca20bf3beacd4f52d2e7e34ce3d42ad))
+
 ## [1.2.0](https://github.com/tanchu/dev-standards/compare/agent-rules-v1.1.0...agent-rules-v1.2.0) (2026-12-08)
 
 
