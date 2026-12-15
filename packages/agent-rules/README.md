@@ -124,7 +124,11 @@ Guidance (Google Chrome), Vercel agent-skills, Cloudflare skills, докумен
 pnpm exec tanchu-contract                # текущий договор: demo | improvement
 pnpm exec tanchu-contract improvement    # флаг в package.json + geo.md в CLAUDE.md и AGENTS.md
 pnpm exec tanchu-contract demo           # обратно
-pnpm exec tanchu-contract --check        # в CI (например, в скрипте lint): флаг и правила совпадают
+pnpm exec tanchu-contract --check        # в скрипте lint и в CI: правила подключены и согласованы
 ```
+
+`--check` падает, если: `geo.md` подключён не по договору; установленный пакет старее, чем требует
+`package.json` (забыли `pnpm install`); у сайта студии (есть поле `minti` в `package.json`)
+`next.md` или `sites.md` не подключены в `CLAUDE.md` или не названы в `AGENTS.md`.
 
 Для статики `site-kit` флаг — поле `contract` в `site.json` (`--dir <папка сайта>`).
