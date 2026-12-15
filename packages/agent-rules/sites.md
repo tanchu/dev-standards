@@ -129,6 +129,7 @@ LLM делает только то, что требует понимания: т
 | Задача | Библиотека | Как и когда |
 |---|---|---|
 | Иконки | `lucide-react` | Все иконки интерфейса. Импорт по одной (`import { Phone } from 'lucide-react'`), без иконочных шрифтов и второго набора. Логотипы брендов (соцсети, платёжки) — SVG-файлом через svgo. Декоративная иконка — `aria-hidden`, иконка-кнопка — с `aria-label`. |
+| Элементы интерфейса | `react-aria-components` | Select, ComboBox, Menu, Dialog и Modal, Popover, Tabs, DatePicker, Checkbox и Radio, Slider, Tooltip — только компонентами библиотеки, не нативным `<select>` и не самописными. Они доступны (клавиатура, скринридер, мобильные) и полностью стилизуются: свои классы и стили на каждую часть, состояния — через data-атрибуты (`data-selected`, `data-focus-visible`, `data-open`), с Tailwind — плагин `tailwindcss-react-aria-components`. Обёртку компонента под дизайн сайта кладём в `src/components/ui/` и используем её. |
 | Анимации компонентов | `motion` (импорт из `motion/react`, бывший Framer Motion) | По умолчанию. Появление и скрытие (`AnimatePresence`), layout-анимации, жесты, hover/tap, простое появление при прокрутке (`whileInView`). |
 | Сцены и прокрутка | `gsap` + `@gsap/react` (`useGSAP`) | Когда нужен таймлайн: `ScrollTrigger` (pin, scrub), `SplitText`, морфинг и рисование SVG, промо-блоки с «историей». Все плагины GSAP бесплатны. |
 | Простые переходы | CSS (`transition`, `@keyframes`, View Transitions) | Hover, цвет, раскрытие, смена страниц — без JS-библиотеки. |
