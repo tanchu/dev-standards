@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.0](https://github.com/tanchu/dev-standards/compare/agent-rules-v1.3.0...agent-rules-v1.4.0) (2026-12-15)
+
+
+### Features
+
+* **agent-rules:** react-aria-components для элементов интерфейса ([#30](https://github.com/tanchu/dev-standards/issues/30)) ([49c1b97](https://github.com/tanchu/dev-standards/commit/49c1b97263f3443a50f6ea562bb1d023e14cd58d))
+* **agent-rules:** tanchu-contract --check проверяет, что правила подключены и не устарели ([#31](https://github.com/tanchu/dev-standards/issues/31)) ([a2f0a91](https://github.com/tanchu/dev-standards/commit/a2f0a9138c9919d2adbe8edf2db11f3609013bca))
+
 ## [1.3.0](https://github.com/tanchu/dev-standards/compare/agent-rules-v1.2.0...agent-rules-v1.3.0) (2026-12-15)
 
 
