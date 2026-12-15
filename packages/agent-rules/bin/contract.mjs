@@ -4,18 +4,22 @@
 //   pnpm exec tanchu-contract                 показать текущий договор
 //   pnpm exec tanchu-contract improvement     договор на улучшение: подключить geo.md
 //   pnpm exec tanchu-contract demo            демо до договора: отключить geo.md
-//   pnpm exec tanchu-contract --check         для CI: флаг и правила совпадают, иначе код 1
+//   pnpm exec tanchu-contract --check         для lint и CI: правила подключены и согласованы, иначе код 1
 //   --dir <папка>                             папка сайта (по умолчанию текущая)
 //
 // Next-сайт: флаг в package.json → "minti": { "contract": … }, строка geo.md в CLAUDE.md
 // и блок-напоминание в AGENTS.md (Codex не подставляет @-ссылки).
+// --check смотрит ещё: установленный пакет не старее, чем требует package.json; next.md и (для
+// сайта студии — есть поле "minti" в package.json) sites.md подключены в CLAUDE.md и названы в AGENTS.md.
 // site-kit: флаг в site.json → "contract"; файлов правил там нет.
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const CONTRACTS = ['demo', 'improvement'];
-export const GEO_LINE = '@node_modules/@tanchu/agent-rules/geo.md';
+const PACKAGE = '@tanchu/agent-rules';
+const ruleLine = (file) => `@node_modules/${PACKAGE}/${file}`;
+export const GEO_LINE = ruleLine('geo.md');
 const BEGIN = '<!-- BEGIN:tanchu-contract -->';
 const END = '<!-- END:tanchu-contract -->';
 const AGENTS_BLOCK = [
@@ -72,13 +76,58 @@ function withAgentsBlock(text, on) {
   return out.replace(/\n{3,}/g, '\n\n').replace(/^\n+/, '').replace(/\n*$/, '\n');
 }
 
+/** Нижняя граница диапазона из package.json: «^1.3.0» → [1, 3, 0]; не версия («workspace:*») — null. */
+function minVersion(range) {
+  const m = /^[\^~>=\s]*(\d+)\.(\d+)\.(\d+)/.exec(range ?? '');
+  return m && m.slice(1).map(Number);
+}
+
+/** Установленный пакет старее нужного: package.json обновили (git pull), а pnpm install не сделали. */
+export function isOlder(installed, range) {
+  const have = minVersion(installed);
+  const need = minVersion(range);
+  if (!have || !need) return false;
+  const i = need.findIndex((n, k) => n !== have[k]);
+  return i !== -1 && have[i] < need[i];
+}
+
+/** Правила подключены и не устарели: версия пакета, next.md и sites.md в CLAUDE.md и AGENTS.md. */
+function checkRules(dir, installed) {
+  const problems = [];
+  const { data } = readJson(join(dir, 'package.json'));
+  const range = data.devDependencies?.[PACKAGE] ?? data.dependencies?.[PACKAGE];
+  if (isOlder(installed, range)) {
+    problems.push(`установлен ${PACKAGE} ${installed}, а package.json требует ${range} — pnpm install`);
+  }
+  // Сайт студии отмечен полем "minti" (его ставит шаблон); остальным проектам sites.md не нужен.
+  const files = data.minti ? ['next.md', 'sites.md'] : [];
+  const claude = join(dir, 'CLAUDE.md');
+  const lines = existsSync(claude)
+    ? readFileSync(claude, 'utf8').split('\n').map((l) => l.trim()) : [];
+  const agents = join(dir, 'AGENTS.md');
+  const agentsText = existsSync(agents) ? readFileSync(agents, 'utf8') : '';
+  for (const f of files) {
+    if (!lines.includes(ruleLine(f))) problems.push(`CLAUDE.md: нет строки ${ruleLine(f)}`);
+    // Codex не подставляет @-ссылки: путь к правилам должен быть назван в AGENTS.md.
+    if (!agentsText.includes(`node_modules/${PACKAGE}/${f}`)) {
+      problems.push(`AGENTS.md: не назван node_modules/${PACKAGE}/${f}`);
+    }
+  }
+  return problems;
+}
+
+const ownVersion = () => JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+).version;
+
 /** Список расхождений между флагом и файлами правил (пусто — всё согласовано). */
-export function check(dir) {
+export function check(dir, installed = ownVersion()) {
   const { kind } = locate(dir);
   const contract = readContract(dir);
   const problems = [];
   if (!CONTRACTS.includes(contract)) problems.push(`неизвестный договор "${contract}"`);
   if (kind !== 'next') return problems;
+  problems.push(...checkRules(dir, installed));
   const on = contract === 'improvement';
   const claude = join(dir, 'CLAUDE.md');
   if (existsSync(claude)) {
@@ -124,7 +173,7 @@ function main(argv) {
   if (cmd === '--check') {
     const problems = check(dir);
     for (const p of problems) console.error(`tanchu-contract: ${p}`);
-    if (problems.length) console.error('Исправить: pnpm exec tanchu-contract <demo|improvement>');
+    if (problems.length) console.error('geo.md и блок договора правит pnpm exec tanchu-contract <demo|improvement>, остальное — руками');
     return problems.length ? 1 : 0;
   }
   setContract(dir, cmd);
