@@ -77,6 +77,26 @@ test('eslint --fix переписывает относительный импо�
   assert.match(result.output, /from '@\/app\/shop\/_components\/card'/);
 });
 
+test('eslint --fix убирает фигурные скобки у строки в пропе', async () => {
+  const eslint = new ESLint({
+    cwd,
+    fix: true,
+    overrideConfigFile: true,
+    overrideConfig: defineNextConfig({
+      tsconfigRootDir: cwd,
+      tailwind: { entryPoint: 'src/app/globals.css' },
+    }),
+  });
+  const [result] = await eslint.lintFiles(['src/jsx-curly.tsx']);
+  assert.deepEqual(result.messages, []);
+  assert.match(result.output, /<div className="flex">/);
+  assert.match(result.output, /<p className="grid">/);
+  // Многострочный шаблон, выражение и текст внутри элемента остаются как были.
+  assert.match(result.output, /<section\n\s+className=\{`\n/);
+  assert.match(result.output, /className=\{className\}/);
+  assert.match(result.output, /\{'текст'\}/);
+});
+
 test('без Tailwind правила Tailwind не подключаются', () => {
   const config = defineNextConfig({ tsconfigRootDir: cwd });
   assert.ok(config.every((block) => !block.plugins?.['better-tailwindcss']));

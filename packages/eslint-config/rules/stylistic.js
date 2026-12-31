@@ -34,6 +34,9 @@ export const stylisticRules = {
     },
   ],
   '@stylistic/jsx-quotes': ['error', 'prefer-double'],
+  // Строка в пропе — без фигурных скобок: `className="flex"`, а не `className={'flex'}`.
+  // Текст внутри элементов (`{' '}`, `{'текст'}`) не трогаем.
+  '@stylistic/jsx-curly-brace-presence': ['error', { props: 'never', children: 'ignore' }],
   '@stylistic/jsx-indent-props': ['error', 2],
   '@stylistic/jsx-closing-bracket-location': ['error', 'line-aligned'],
   '@stylistic/jsx-closing-tag-location': 'error',
