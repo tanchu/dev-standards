@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/tanchu/dev-standards/compare/eslint-config-v1.0.0...eslint-config-v1.1.0) (2026-12-31)
+
+
+### Features
+
+* **eslint-config:** строки в JSX-пропах — без скобок и лишних шаблонов ([#35](https://github.com/tanchu/dev-standards/issues/35)) ([f40018c](https://github.com/tanchu/dev-standards/commit/f40018c102668be0203c07dd9fbefb762a16da82))
+
 ## [1.0.0](https://github.com/tanchu/dev-standards/compare/eslint-config-v0.2.0...eslint-config-v1.0.0) (2026-11-18)
 
 
