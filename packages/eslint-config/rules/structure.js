@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import boundaries from 'eslint-plugin-boundaries';
 import noRelativeImportPaths from 'eslint-plugin-no-relative-import-paths';
-import { noCrossRouteImports } from './no-cross-route-imports.js';
+import { tanchuPlugin } from './plugin.js';
 
 const require = createRequire(import.meta.url);
 // Резолвер — зависимость этого пакета, в проекте его может не быть: подключаем по пути.
@@ -65,7 +65,7 @@ export function structureConfigs({ rootDir, srcDir }) {
     // произвольной вложенности, см. README пакета).
     {
       files: [`${srcDir}/app/**/*.{js,jsx,mjs,cjs,ts,tsx}`],
-      plugins: { '@tanchu': { rules: { 'no-cross-route-imports': noCrossRouteImports } } },
+      plugins: { '@tanchu': tanchuPlugin },
       rules: {
         '@tanchu/no-cross-route-imports': ['error', { rootDir, srcDir }],
       },

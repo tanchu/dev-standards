@@ -91,11 +91,14 @@ test('eslint --fix приводит классы без подстановок �
   assert.deepEqual(result.messages, []);
   assert.match(result.output, /<div className="flex">/);
   assert.match(result.output, /<p className="grid">/);
-  // Многострочный шаблон без подстановок — в одну строку, в cn(…) тоже.
-  assert.match(result.output, /className="flex flex-col items-start gap-6 @3xl:flex-row @3xl:items-start @3xl:gap-8"/);
-  assert.match(result.output, /cn\('flex @3xl:grid', className\)/);
-  // Длинная строка, шаблон с подстановкой, выражение и текст внутри элемента остаются как были.
-  assert.match(result.output, /<b className="flex min-h-screen [^"\n]+ max-laptop:px-4" \/>/);
+  // Многострочный шаблон без подстановок — обычная строка, переносы остаются.
+  assert.match(result.output, /className="\n\s+flex flex-col items-start gap-6\n\s+@3xl:flex-row [^`]+?\n\s+"\n/);
+  // Длинную строку правило переносов тоже оставляет в обычных кавычках.
+  assert.match(result.output, /<b\n\s+className="\n\s+flex min-h-screen [^`]+?\n\s+"\n/);
+  // В cn(…) и в title перенос строки без шаблона не записать.
+  assert.match(result.output, /cn\(`\n/);
+  assert.match(result.output, /title=\{`Первая\nВторая`\}/);
+  // Шаблон с подстановкой, выражение и текст внутри элемента остаются как были.
   assert.match(result.output, /className=\{`\n\s+\$\{className\}\n\s+flex\n\s+@3xl:grid\n\s+`\}/);
   assert.match(result.output, /className=\{className\}/);
   assert.match(result.output, /\{'текст'\}/);
