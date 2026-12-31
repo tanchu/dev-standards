@@ -9,6 +9,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import { tanchuPlugin } from './rules/plugin.js';
 import { relativeReexportSelectors, structureConfigs } from './rules/structure.js';
 import { stylisticRules } from './rules/stylistic.js';
 import { betterTailwindcss, tailwindRules, tailwindSettings } from './rules/tailwind.js';
@@ -146,6 +147,12 @@ export function defineNextConfig({
     },
     // Доступность разметки (WCAG 2.2 AA): строгий набор jsx-a11y.
     { ...jsxA11y.flatConfigs.strict, files: ['**/*.{jsx,tsx}'] },
+    // Классы без подстановок — обычной строкой, даже если они занимают несколько строк.
+    {
+      files: ['**/*.{jsx,tsx}'],
+      plugins: { '@tanchu': tanchuPlugin },
+      rules: { '@tanchu/no-template-class': 'error' },
+    },
     // Совместимость с браузерами из `browserslist` проекта. API за проверкой поддержки
     // или с полифиллом помечаем `settings.polyfills`, а не отключением правила.
     { ...compat.configs['flat/recommended'], files: [`${srcDir}/**/*.{ts,tsx}`] },

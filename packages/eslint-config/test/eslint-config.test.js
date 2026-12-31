@@ -77,6 +77,33 @@ test('eslint --fix переписывает относительный импо�
   assert.match(result.output, /from '@\/app\/shop\/_components\/card'/);
 });
 
+test('eslint --fix приводит классы без подстановок к обычной строке', async () => {
+  const eslint = new ESLint({
+    cwd,
+    fix: true,
+    overrideConfigFile: true,
+    overrideConfig: defineNextConfig({
+      tsconfigRootDir: cwd,
+      tailwind: { entryPoint: 'src/app/globals.css' },
+    }),
+  });
+  const [result] = await eslint.lintFiles(['src/jsx-curly.tsx']);
+  assert.deepEqual(result.messages, []);
+  assert.match(result.output, /<div className="flex">/);
+  assert.match(result.output, /<p className="grid">/);
+  // Многострочный шаблон без подстановок — обычная строка, переносы остаются.
+  assert.match(result.output, /className="\n\s+flex flex-col items-start gap-6\n\s+@3xl:flex-row [^`]+?\n\s+"\n/);
+  // Длинную строку правило переносов тоже оставляет в обычных кавычках.
+  assert.match(result.output, /<b\n\s+className="\n\s+flex min-h-screen [^`]+?\n\s+"\n/);
+  // В cn(…) и в title перенос строки без шаблона не записать.
+  assert.match(result.output, /cn\(`\n/);
+  assert.match(result.output, /title=\{`Первая\nВторая`\}/);
+  // Шаблон с подстановкой, выражение и текст внутри элемента остаются как были.
+  assert.match(result.output, /className=\{`\n\s+\$\{className\}\n\s+flex\n\s+@3xl:grid\n\s+`\}/);
+  assert.match(result.output, /className=\{className\}/);
+  assert.match(result.output, /\{'текст'\}/);
+});
+
 test('без Tailwind правила Tailwind не подключаются', () => {
   const config = defineNextConfig({ tsconfigRootDir: cwd });
   assert.ok(config.every((block) => !block.plugins?.['better-tailwindcss']));
