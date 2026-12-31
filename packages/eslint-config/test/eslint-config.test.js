@@ -77,7 +77,7 @@ test('eslint --fix переписывает относительный импо�
   assert.match(result.output, /from '@\/app\/shop\/_components\/card'/);
 });
 
-test('eslint --fix убирает фигурные скобки у строки в пропе', async () => {
+test('eslint --fix приводит классы без подстановок к обычной строке', async () => {
   const eslint = new ESLint({
     cwd,
     fix: true,
@@ -91,8 +91,12 @@ test('eslint --fix убирает фигурные скобки у строки 
   assert.deepEqual(result.messages, []);
   assert.match(result.output, /<div className="flex">/);
   assert.match(result.output, /<p className="grid">/);
-  // Многострочный шаблон, выражение и текст внутри элемента остаются как были.
-  assert.match(result.output, /<section\n\s+className=\{`\n/);
+  // Многострочный шаблон без подстановок — в одну строку, в cn(…) тоже.
+  assert.match(result.output, /className="flex flex-col items-start gap-6 @3xl:flex-row @3xl:items-start @3xl:gap-8"/);
+  assert.match(result.output, /cn\('flex @3xl:grid', className\)/);
+  // Длинная строка, шаблон с подстановкой, выражение и текст внутри элемента остаются как были.
+  assert.match(result.output, /<b className="flex min-h-screen [^"\n]+ max-laptop:px-4" \/>/);
+  assert.match(result.output, /className=\{`\n\s+\$\{className\}\n\s+flex\n\s+@3xl:grid\n\s+`\}/);
   assert.match(result.output, /className=\{className\}/);
   assert.match(result.output, /\{'текст'\}/);
 });

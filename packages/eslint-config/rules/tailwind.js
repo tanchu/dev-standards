@@ -33,9 +33,15 @@ export function tailwindSettings({ entryPoint, rootFontSize = 16 }) {
 export function tailwindRules({ ignoreUnknown = [], restrict = [] } = {}) {
   return {
     ...betterTailwindcss.configs.recommended.rules,
-    // Переносы — только в атрибутах и вызовах (className, cn(…)): в константах строки в
-    // одинарных кавычках перенос сломал бы синтаксис.
-    'better-tailwindcss/enforce-consistent-line-wrapping': ['error', { selectors: getDefaultSelectors() }],
+    // Классы без подстановок — обычной строкой в одну строку, какой бы длинной она ни была:
+    // `className="flex gap-6 md:flex-row"`, а не многострочный шаблон. Плагин склеивает строки,
+    // обратные кавычки убирают jsx-curly-brace-presence и quotes (rules/stylistic.js).
+    // Шаблоны с `${…}` правило не трогает. Константы пропускаем: переносов в них нет.
+    'better-tailwindcss/enforce-consistent-line-wrapping': ['error', {
+      selectors: getDefaultSelectors(),
+      preferSingleLine: true,
+      printWidth: 0,
+    }],
     // Произвольное значение, у которого есть класс шкалы, — ошибка: `gap-y-[60px]`
     // пишем как `gap-y-15`. Исправляется автоматически (`eslint --fix`).
     'better-tailwindcss/enforce-canonical-classes': 'error',
